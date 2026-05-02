@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Memory Card Game ✨</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="/images/favicon (1).png">
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<!-- ========== AUDIO ENGINE ========== -->
+<audio id="snd-flip"   preload="auto"></audio>
+<audio id="snd-match"  preload="auto"></audio>
+<audio id="snd-win"    preload="auto"></audio>
+<audio id="snd-reset"  preload="auto"></audio>
+<audio id="snd-error"  preload="auto"></audio>
+
+<!-- ========== WIN MODAL ========== -->
+<div class="modal-overlay" id="winModal">
+  <div class="modal-card">
+    <div class="trophy-ring">🎉</div>
+    <h2>Congratulations! 🎊<br>You are a Winner!</h2>
+    <div class="modal-stats">
+      <div class="ms"><span class="ms-val" id="finalMoves">—</span><span class="ms-lbl">Moves</span></div>
+      <div class="ms"><span class="ms-val" id="finalTime">—</span><span class="ms-lbl">Time</span></div>
+      <div class="ms"><span class="ms-val" id="finalRating">—</span><span class="ms-lbl">Rating</span></div>
+    </div>
+    <button class="btn btn-accent" id="playAgainBtn">▶ Play Again</button>
+  </div>
+</div>
+
+<!-- ========== APP SHELL ========== -->
+<div class="app">
+
+  <!-- HEADER -->
+  <header class="hdr">
+    <h1 class="logo">🧠 Memory Card Game 🧠</h1>
+    <div class="hdr-stats">
+      <div class="stat-pill"><span class="sp-icon">Moves</span><span id="movesVal">0</span></div>
+      <div class="stat-pill"><span class="sp-icon">Time</span><span id="timeVal">0:00</span></div>
+      <div class="stat-pill"><span class="sp-icon">Matches</span><span id="matchVal">0/8</span></div>
+    </div>
+  </header>
+
+  <!-- DIFFICULTY BAR -->
+  <div class="diff-bar">
+    <button class="diff-btn active" data-diff="easy">🌸 Easy</button>
+    <button class="diff-btn" data-diff="medium">🔥 Medium</button>
+    <button class="diff-btn" data-diff="hard">💀 Hard</button>
+    <button class="btn btn-sm" id="restartBtn">↺ Restart</button>
+  </div>
+
+  <!-- GAME BOARD -->
+  <div class="board" id="board"></div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
